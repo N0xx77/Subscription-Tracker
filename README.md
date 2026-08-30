@@ -1,5 +1,3 @@
-Yes — I'd make it **medium-length**: enough explanation to understand the architecture and how the reminder system works, without turning it into documentation.
-
 # Subscription Tracker
 
 A backend API for managing and tracking recurring subscriptions. The application allows users to create subscriptions, monitor their renewal dates, and receive automated email reminders before a subscription renews.
