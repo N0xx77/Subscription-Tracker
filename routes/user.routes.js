@@ -1,22 +1,18 @@
 import { Router } from 'express';
-import { getUser, getUsers } from '../controllers/user.contoller.js';
+import { getUser, getUsers, createUser, updateUserPassword, updateUserRole, deleteUser} from '../controllers/user.contoller.js';
 import authorize from '../middlewares/auth.middleware.js';
+import authoriseAdmin from '../middlewares/isAdmin.middleware.js';
 
 const userRouter = Router();
 
-userRouter.get('/', getUsers);
-userRouter.get('/:id', authorize, getUser); 
+userRouter.get('/', authorize, authoriseAdmin, getUsers); //admin
+userRouter.get('/:id', authorize, authoriseAdmin, getUser); //admin
 
-userRouter.post('/', (req,res) => {
-    res.send({title: 'CREATE new user'});
-});
+userRouter.post('/', authorize, authoriseAdmin, createUser);
 
-userRouter.put('/:id', (req,res) => {
-    res.send({title: 'Update user'});
-});
+userRouter.put('/:id', authorize, authoriseAdmin, updateUserRole); //admin changes
+userRouter.put('/', authorize, updateUserPassword); //user changes
 
-userRouter.delete('/:id', (req,res) => {
-    res.send({title: 'DELETE user'});
-});
+userRouter.delete('/:id', authorize, authoriseAdmin, deleteUser); //admin delete
 
 export default userRouter;
