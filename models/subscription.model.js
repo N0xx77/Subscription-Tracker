@@ -78,7 +78,7 @@ subscriptionSchema.pre("save", function (){
         this.renewalDate.setDate(this.renewalDate.getDate() + renewalPeriods[this.frequency]);
     }
 
-    if(this.renewalDate < new Date()){
+    if(this.renewalDate < new Date() && this.status !== "cancelled"){
         this.status = "expired";
     }
 })

@@ -3,7 +3,11 @@ import { emailTemplates } from "./email-template.js";
 import transporter, { accountEmail } from "../config/nodemailer.js";
 
 export const sendReminderEmail = async ({to, type, subscription}) => {
-    if(!to || !type) throw new Error('Missing required parameters');
+    if(!to || !type || !subscription) throw new Error('Missing required parameters');
+
+    if (subscription.status !== "active") {
+        return;
+    }
 
     const template = emailTemplates.find((t) => t.label === type);
 
